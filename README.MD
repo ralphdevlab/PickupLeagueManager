@@ -57,3 +57,19 @@ hold the data and the rules, PlayerGUI is the interface, and PlayerList handles
 talking to the database using JDBC with prepared statements. The table and column
 names are hardcoded since everyone runs the same database, but the server,
 username, and password always come from the user.
+
+## Running the tests
+
+The business rules (names, sport, jersey numbers, ID ranges, age limits, and
+eligibility) are covered by JUnit 5 tests in `test/`. They don't need MySQL.
+
+In IntelliJ, right-click the `test` folder and choose Run 'All Tests'.
+
+From a terminal, with the JUnit console launcher jar downloaded as `junit.jar`:
+
+```bash
+javac -d out -cp junit.jar $(find src test -name '*.java')
+java -jar junit.jar execute --class-path out --scan-class-path
+```
+
+GitHub Actions runs the same steps on every push.
